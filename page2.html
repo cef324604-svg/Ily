@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หน้าสอง</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh;
+      display: flex; justify-content: center; align-items: center;
+      font-family: sans-serif; padding: 20px;
+      background: #111827; color: #fff;
+      transition: background 0.5s;
+    }
+    .card {
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(8px);
+      border-radius: 20px; padding: 26px;
+      width: 100%; max-width: 360px; text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h1 { margin-top: 0; }
+    input {
+      width: 100%; box-sizing: border-box;
+      padding: 12px; border-radius: 10px;
+      border: none; font-size: 16px; margin-bottom: 12px;
+    }
+    .msg {
+      margin: 14px 0; font-size: 18px; font-weight: bold;
+      min-height: 26px; color: #fde047;
+    }
+    button {
+      padding: 11px 18px; border: none; border-radius: 12px;
+      font-weight: bold; font-size: 15px; cursor: pointer;
+      margin: 4px;
+    }
+    .btn-color { background: #a855f7; color: #fff; }
+    .btn-say { background: #22c55e; color: #fff; }
+    a {
+      display: inline-block; margin-top: 18px;
+      color: #93c5fd; text-decoration: none; font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🌟 หน้าสองของฉัน</h1>
+    <input id="nameInput" placeholder="พิมพ์ชื่อของคุณ..." />
+    <div class="msg" id="msg">พิมพ์ชื่อแล้วกดปุ่มด้านล่าง</div>
+
+    <button class="btn-say" onclick="greet()">ทักทาย</button>
+    <button class="btn-color" onclick="changeBg()">สุ่มสีพื้นหลัง</button>
+
+    <br>
+    <a href="index.html">⬅️ กลับไปหน้าแรก (เกมเป่ายิ้งฉุบ)</a>
+  </div>
+
+  <script>
+    function greet() {
+      const name = document.getElementById('nameInput').value.trim();
+      document.getElementById('msg').innerText =
+        name ? 'สวัสดีคุณ ' + name + ' 👋' : 'ยังไม่ได้พิมพ์ชื่อเลย!';
+    }
+
+    function changeBg() {
+      const colors = [
+        '#7c3aed', '#db2777', '#0ea5e9',
+        '#059669', '#f59e0b', '#111827'
+      ];
+      const random = colors[Math.floor(Math.random() * colors.length)];
+      document.body.style.background = random;
+    }
+  </script>
+</body>
+</html>

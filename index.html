@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เป่ายิ้งฉุบ</title>
+  <style>
+    body {
+      margin: 0; min-height: 100vh;
+      display: flex; justify-content: center; align-items: center;
+      font-family: sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff; text-align: center; padding: 20px;
+    }
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px; padding: 24px;
+      width: 100%; max-width: 360px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    h1 { margin-top: 0; font-size: 24px; }
+    .score { display: flex; justify-content: space-around; margin: 16px 0; font-size: 15px; color: #94a3b8; }
+    .score b { color: #38bdf8; font-size: 20px; }
+    .battle { font-size: 36px; margin: 14px 0; min-height: 50px; }
+    .result { font-size: 18px; font-weight: bold; margin-bottom: 18px; min-height: 26px; color: #facc15; }
+    .btns { display: flex; gap: 10px; justify-content: center; }
+    button {
+      font-size: 28px; padding: 10px 14px;
+      border: none; border-radius: 14px; cursor: pointer;
+      background: rgba(255,255,255,0.15);
+      transition: transform 0.15s;
+    }
+    button:active { transform: scale(0.9); }
+    .reset {
+      margin-top: 16px; font-size: 14px; padding: 8px 16px;
+      background: #ef4444; color: #fff; border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>✊✌️✋ เป่ายิ้งฉุบ</h1>
+    <div class="score">
+      <div>คุณ <br><b id="pScore">0</b></div>
+      <div>เสมอ <br><b id="tScore">0</b></div>
+      <div>คอม <br><b id="cScore">0</b></div>
+    </div>
+    <div class="battle" id="battle">❔ vs ❔</div>
+    <div class="result" id="result">เลือกมือของคุณ!</div>
+    <div class="btns">
+      <button onclick="play('✊')">✊</button>
+      <button onclick="play('✌️')">✌️</button>
+      <button onclick="play('✋')">✋</button>
+    </div>
+    <button class="reset" onclick="resetGame()">รีเซ็ตคะแนน</button>
+  </div>
+
+  <script>
+    let p = 0, c = 0, t = 0;
+    const hands = ['✊', '✌️', '✋'];
+
+    function play(player) {
+      const comp = hands[Math.floor(Math.random() * 3)];
+      document.getElementById('battle').innerText = player + ' vs ' + comp;
+
+      let msg = '';
+      if (player === comp) {
+        t++; msg = 'เสมอ! 🤝';
+      } else if (
+        (player === '✊' && comp === '✌️') ||
+        (player === '✌️' && comp === '✋') ||
+        (player === '✋' && comp === '✊')
+      ) {
+        p++; msg = 'คุณชนะ! 🎉';
+      } else {
+        c++; msg = 'คอมชนะ! 😢';
+      }
+
+      document.getElementById('pScore').innerText = p;
+      document.getElementById('cScore').innerText = c;
+      document.getElementById('tScore').innerText = t;
+      document.getElementById('result').innerText = msg;
+    }
+
+    function resetGame() {
+      p = c = t = 0;
+      document.getElementById('pScore').innerText = 0;
+      document.getElementById('cScore').innerText = 0;
+      document.getElementById('tScore').innerText = 0;
+      document.getElementById('battle').innerText = '❔ vs ❔';
+      document.getElementById('result').innerText = 'เลือกมือของคุณ!';
+    }
+  </script>
+</body>
+</html>
